@@ -8,10 +8,7 @@
       "repo": "mail_studio",
       "image": "mailstudio",
       "install": "https://getstudioapps.com/mail",
-      "installer": "install/install.sh",
-      "aliases": [
-        "https://get.mailstudio.email"
-      ]
+      "installer": "install/install.sh"
     },
     "ledger": {
       "name": "LedgerStudio",
