@@ -1,0 +1,93 @@
+{
+  "org": "studioappsorg",
+  "site": "https://getstudioapps.com",
+  "catalog": "https://getstudioapps.com/catalog.json",
+  "apps": {
+    "mail": {
+      "name": "MailStudio",
+      "repo": "mail_studio",
+      "image": "mailstudio",
+      "install": "https://getstudioapps.com/mail",
+      "installer": "install/install.sh",
+      "aliases": [
+        "https://get.mailstudio.email"
+      ]
+    },
+    "ledger": {
+      "name": "LedgerStudio",
+      "repo": "ledger_studio",
+      "image": "ledgerstudio",
+      "install": "https://getstudioapps.com/ledger",
+      "installer": "install/install.sh"
+    },
+    "astro": {
+      "name": "AstrologyStudio",
+      "repo": "astrology_studio",
+      "image": "astrologystudio",
+      "install": "https://getstudioapps.com/astro",
+      "installer": "install/install.sh"
+    },
+    "hub": {
+      "name": "StudioHub",
+      "repo": "studio_hub",
+      "image": "studiohub",
+      "install": "https://getstudioapps.com/hub",
+      "installer": "install/bootstrap.sh",
+      "served_from": "raw",
+      "ref": "main"
+    }
+  },
+  "tools": {
+    "edge": {
+      "name": "studio-edge",
+      "repo": "studio-edge",
+      "address": "https://getstudioapps.com/edge/"
+    },
+    "checks": {
+      "name": "studio-checks",
+      "repo": "studio-checks"
+    }
+  },
+  "retired": [
+    {
+      "pattern": "github\\.com/gmelh/(mail|ledger|astrology|studio)",
+      "use": "github.com/studioappsorg/<repo>"
+    },
+    {
+      "pattern": "ghcr\\.io/gmelh/",
+      "use": "ghcr.io/studioappsorg/"
+    },
+    {
+      "pattern": "(?<!ghcr\\.io/)studioappsorg/mailstudio\\b",
+      "use": "studioappsorg/mail_studio (the repository; the image stays ghcr.io/studioappsorg/mailstudio)"
+    },
+    {
+      "pattern": "get\\.getstudioapps\\.com",
+      "use": "https://getstudioapps.com/hub"
+    },
+    {
+      "pattern": "astro\\.getstudioapps\\.com",
+      "use": "https://getstudioapps.com/astro"
+    },
+    {
+      "pattern": "get\\.mailstudio\\.email",
+      "use": "https://getstudioapps.com/mail",
+      "allow": [
+        "mail_studio:install/hosting/",
+        "mail_studio:install/README.md:old address"
+      ]
+    },
+    {
+      "pattern": "registry\\.getstudioapps\\.com",
+      "use": "ghcr.io/studioappsorg/",
+      "allow": [
+        "astrology_studio:deploy/build-server/",
+        "astrology_studio:install/install.sh:OLD_REGISTRY",
+        "studio_hub:docs/Build-Status.md:was the planned"
+      ]
+    }
+  ],
+  "never_checked": [
+    "CHANGELOG.md"
+  ]
+}

@@ -1,0 +1,51 @@
+# Checks every Studio Apps address against addresses.json: each repository's files, and what's
+# published (install addresses, releases, the catalog, images). Runs every morning, whenever this
+# repository changes, and from the Actions tab (Run workflow). GitHub emails you if it fails.
+name: Addresses
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 22 * * *"   # 06:17 in Perth
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repos:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: mail_studio, key: mail }
+          - { repo: ledger_studio, key: ledger }
+          - { repo: astrology_studio, key: astro }
+          - { repo: studio_hub, key: hub }
+          - { repo: studio-edge, key: edge }
+    name: ${{ matrix.repo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: studioappsorg/${{ matrix.repo }}
+          path: target
+      - run: python3 check.py repo target ${{ matrix.key }}
+
+  live:
+    name: what's published
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py live
+      - name: The website's redirects, for pasting into .htaccess
+        if: always()
+        run: |
+          {
+            echo '### .htaccess for getstudioapps.com'
+            echo '```apache'
+            python3 check.py htaccess
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

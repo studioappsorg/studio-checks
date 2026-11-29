@@ -1,0 +1,55 @@
+# studio-checks
+
+The one list of Studio Apps addresses, and the checks that keep everything else in step with it.
+
+- **`addresses.json`**: every app's repository, image and install address, the catalog and the
+  shared Caddy script's address, and the addresses that are retired.
+- **`check.py`**: checks a repository's files, or what's published, against that list.
+  Standard-library Python, nothing to install.
+
+## Changing an address
+
+1. Change it in `addresses.json`. If it replaces an old one, add the old one to `retired`.
+2. Push. The **Addresses** workflow then fails, listing every file and published address that
+   still has the old value. Fix those, in each repository and on the website, until it's green.
+3. For the website, `python3 check.py htaccess` prints the redirects to paste at the top of
+   getstudioapps.com's `.htaccess` (above `# BEGIN LSCACHE` and `# BEGIN WordPress`). Each run of
+   the workflow also shows them in its summary.
+
+StudioHub's install address serves `install/bootstrap.sh` straight from its repository, at the
+`ref` in `addresses.json`: `main` until StudioHub's first release, then that release's tag, so the
+address only changes when you release.
+
+## What's checked
+
+**Each repository**, in its own CI on every push (and so before every release), and here every
+morning:
+
+- no retired address anywhere, except in `CHANGELOG.md` and the places `allow` names;
+- every install command uses one of the install addresses, and the app's installer uses its own;
+- every `ghcr.io/studioappsorg/…` image and `github.com/studioappsorg/…` repository is one of ours;
+- the installer's `DEFAULT_IMAGE`, the README's install command and the release workflow's
+  `IMAGE` are the app's.
+
+**What's published**, here every morning:
+
+- each install address redirects to the newest release's `install.sh` (StudioHub's to its
+  `bootstrap.sh`), its `/install.sh.sha256` to the release's checksum, and old addresses to the
+  new ones;
+- each released installer installs the right image, has Unix line endings, matches its checksum,
+  and gives its own install address;
+- the images the installers use, and every image in the catalog, can be pulled by anyone;
+- the catalog only lists our apps, each pinned to `ghcr.io/studioappsorg/<image>@sha256:…`;
+- StudioHub's `bootstrap.sh` pins a released image (not the placeholder of zeros);
+- every installer's shared Caddy script downloads and matches the SHA-256 it pins.
+
+## Running it yourself
+
+```sh
+python3 check.py repo ../ledger_studio ledger   # mail, ledger, astro, hub, edge
+python3 check.py live
+python3 check.py htaccess
+```
+
+Each app's CI downloads `check.py` from this repository's `main`, so a change here applies to
+every repository at once.
