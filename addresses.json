@@ -55,8 +55,8 @@
       "use": "ghcr.io/studioappsorg/"
     },
     {
-      "pattern": "(?<!ghcr\\.io/)studioappsorg/mailstudio\\b",
-      "use": "studioappsorg/mail_studio (the repository; the image stays ghcr.io/studioappsorg/mailstudio)"
+      "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/mailstudio\\b",
+      "use": "github.com/studioappsorg/mail_studio (the repository; the image stays ghcr.io/studioappsorg/mailstudio)"
     },
     {
       "pattern": "get\\.getstudioapps\\.com",
