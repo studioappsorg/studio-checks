@@ -12,9 +12,10 @@
       "installer": "install/install.sh"
     },
     "ledger": {
-      "name": "LedgerStudio",
+      "name": "Ledger",
       "repo": "ledger_studio",
-      "image": "ledgerstudio",
+      "image": "ledger",
+      "old_images": ["ledgerstudio"],
       "install": "https://getstudioapps.com/ledger",
       "installer": "install/install.sh"
     },
