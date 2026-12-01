@@ -125,13 +125,16 @@ def check_repo(root: Path, key: str) -> list[str]:
             if "copyright" in line.lower():
                 continue
             where = f"{rel}:{number}"
-            retired = False
+            retired = excepted = False
             for pattern, rule in rules:
-                if pattern.search(line) and not allowed(rule, repo, rel, line):
-                    problems.append(f"{where}: retired address ({pattern.pattern}); use {rule['use']}")
-                    retired = True
-            if retired:
-                continue  # one message per line is enough
+                if pattern.search(line):
+                    if allowed(rule, repo, rel, line):
+                        excepted = True  # a known exception, e.g. history naming an old address
+                    else:
+                        problems.append(f"{where}: retired address ({pattern.pattern}); use {rule['use']}")
+                        retired = True
+            if retired or excepted:
+                continue  # one message per line is enough; an allowed line isn't checked further
             for url in INSTALL_COMMAND.findall(line):
                 url = url.rstrip(".,;:")
                 if site not in url or "/edge/" in url or "catalog.json" in url or "/_hub/" in url:

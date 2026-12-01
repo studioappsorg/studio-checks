@@ -5,7 +5,7 @@
   "apps": {
     "mail": {
       "name": "Campaign",
-      "repo": "mail_studio",
+      "repo": "campaign",
       "image": "campaign",
       "old_images": ["mailstudio"],
       "install": "https://getstudioapps.com/mail",
@@ -58,7 +58,14 @@
     },
     {
       "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/mailstudio\\b",
-      "use": "github.com/studioappsorg/mail_studio (the repository; the image is ghcr.io/studioappsorg/campaign)"
+      "use": "github.com/studioappsorg/campaign (the repository; the image is ghcr.io/studioappsorg/campaign)"
+    },
+    {
+      "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/mail_studio\\b",
+      "use": "github.com/studioappsorg/campaign (renamed from mail_studio, Dec 2026)",
+      "allow": [
+        "studio_hub:docs/Build-Status.md"
+      ]
     },
     {
       "pattern": "get\\.getstudioapps\\.com",
@@ -72,8 +79,8 @@
       "pattern": "get\\.mailstudio\\.email",
       "use": "https://getstudioapps.com/mail",
       "allow": [
-        "mail_studio:install/hosting/",
-        "mail_studio:install/README.md:old address"
+        "campaign:install/hosting/",
+        "campaign:install/README.md:old address"
       ]
     },
     {

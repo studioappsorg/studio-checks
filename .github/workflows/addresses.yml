@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { repo: mail_studio, key: mail }
+          - { repo: campaign, key: mail }
           - { repo: ledger_studio, key: ledger }
           - { repo: astrology_studio, key: astro }
           - { repo: studio_hub, key: hub }
