@@ -4,9 +4,10 @@
   "catalog": "https://getstudioapps.com/catalog.json",
   "apps": {
     "mail": {
-      "name": "MailStudio",
+      "name": "Campaign",
       "repo": "mail_studio",
-      "image": "mailstudio",
+      "image": "campaign",
+      "old_images": ["mailstudio"],
       "install": "https://getstudioapps.com/mail",
       "installer": "install/install.sh"
     },
@@ -56,7 +57,7 @@
     },
     {
       "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/mailstudio\\b",
-      "use": "github.com/studioappsorg/mail_studio (the repository; the image stays ghcr.io/studioappsorg/mailstudio)"
+      "use": "github.com/studioappsorg/mail_studio (the repository; the image is ghcr.io/studioappsorg/campaign)"
     },
     {
       "pattern": "get\\.getstudioapps\\.com",

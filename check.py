@@ -43,6 +43,9 @@ APPS: dict[str, dict[str, Any]] = A["apps"]
 TOOLS: dict[str, dict[str, Any]] = A["tools"]
 REPOS = {a["repo"] for a in APPS.values()} | {t["repo"] for t in TOOLS.values()}
 IMAGES = {a["image"] for a in APPS.values()}
+OLD_IMAGES = {i for a in APPS.values() for i in a.get("old_images", [])}
+"""Images an app was published as before a rename: still pushed, so installs that pull them
+keep updating, and still named in its code for that reason."""
 INSTALLS = {a["install"] for a in APPS.values()}
 
 
@@ -138,7 +141,7 @@ def check_repo(root: Path, key: str) -> list[str]:
                 elif key in APPS and rel == me["installer"] and url != me["install"]:
                     problems.append(f"{where}: this app's installer should say {me['install']}, not {url}")
             for image in OUR_IMAGE.findall(line):
-                if image not in IMAGES and image != "OWNER":
+                if image not in IMAGES | OLD_IMAGES and image != "OWNER":
                     problems.append(f"{where}: ghcr.io/{ORG}/{image} isn't one of our images ({', '.join(sorted(IMAGES))})")
             for name in OUR_REPO.findall(line):
                 if name not in REPOS:

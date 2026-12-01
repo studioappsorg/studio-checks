@@ -27,7 +27,8 @@ morning:
 
 - no retired address anywhere, except in `CHANGELOG.md` and the places `allow` names;
 - every install command uses one of the install addresses, and the app's installer uses its own;
-- every `ghcr.io/studioappsorg/…` image and `github.com/studioappsorg/…` repository is one of ours;
+- every `ghcr.io/studioappsorg/…` image and `github.com/studioappsorg/…` repository is one of ours
+  (an app's `old_images` count too: the names it was published as before a rename);
 - the installer's `DEFAULT_IMAGE`, the README's install command and the release workflow's
   `IMAGE` are the app's.
 
