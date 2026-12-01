@@ -13,7 +13,7 @@
     },
     "ledger": {
       "name": "Ledger",
-      "repo": "ledger_studio",
+      "repo": "ledger",
       "image": "ledger",
       "old_images": ["ledgerstudio"],
       "install": "https://getstudioapps.com/ledger",
@@ -66,6 +66,10 @@
       "allow": [
         "studio_hub:docs/Build-Status.md"
       ]
+    },
+    {
+      "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/ledger_studio\\b",
+      "use": "github.com/studioappsorg/ledger (renamed from ledger_studio, Dec 2026)"
     },
     {
       "pattern": "get\\.getstudioapps\\.com",

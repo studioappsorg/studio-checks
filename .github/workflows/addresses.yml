@@ -21,7 +21,7 @@ jobs:
       matrix:
         include:
           - { repo: campaign, key: mail }
-          - { repo: ledger_studio, key: ledger }
+          - { repo: ledger, key: ledger }
           - { repo: astrology_studio, key: astro }
           - { repo: studio_hub, key: hub }
           - { repo: studio-edge, key: edge }
