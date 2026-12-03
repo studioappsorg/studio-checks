@@ -26,6 +26,13 @@
       "install": "https://getstudioapps.com/astro",
       "installer": "install/install.sh"
     },
+    "pages": {
+      "name": "Pages",
+      "repo": "pages",
+      "image": "pages",
+      "install": "https://getstudioapps.com/pages",
+      "installer": "install/install.sh"
+    },
     "hub": {
       "name": "StudioHub",
       "repo": "studio_hub",
@@ -95,6 +102,10 @@
         "astrology_studio:install/install.sh:OLD_REGISTRY",
         "studio_hub:docs/Build-Status.md:was the planned"
       ]
+    },
+    {
+      "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/publish_studio\\b|getstudioapps\\.com/publish\\b|ghcr\\.io/studioappsorg/publishstudio\\b",
+      "use": "github.com/studioappsorg/pages, getstudioapps.com/pages and ghcr.io/studioappsorg/pages (PublishStudio is now Pages; never released under the old names)"
     }
   ],
   "never_checked": [
