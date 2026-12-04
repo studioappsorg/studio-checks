@@ -33,6 +33,13 @@
       "install": "https://getstudioapps.com/pages",
       "installer": "install/install.sh"
     },
+    "timekeeper": {
+      "name": "Timekeeper",
+      "repo": "timekeeper",
+      "image": "timekeeper",
+      "install": "https://getstudioapps.com/timekeeper",
+      "installer": "install/install.sh"
+    },
     "hub": {
       "name": "StudioHub",
       "repo": "studio_hub",
@@ -106,6 +113,10 @@
     {
       "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/publish_studio\\b|getstudioapps\\.com/publish\\b|ghcr\\.io/studioappsorg/publishstudio\\b",
       "use": "github.com/studioappsorg/pages, getstudioapps.com/pages and ghcr.io/studioappsorg/pages (PublishStudio is now Pages; never released under the old names)"
+    },
+    {
+      "pattern": "booking\\.getstudioapps\\.com|getstudioapps\\.com/booking\\b|ghcr\\.io/studioappsorg/bookingstudio\\b|(github\\.com|githubusercontent\\.com)/studioappsorg/booking(_studio)?\\b",
+      "use": "https://getstudioapps.com/timekeeper, ghcr.io/studioappsorg/timekeeper and github.com/studioappsorg/timekeeper (BookingStudio is now Timekeeper; never released under the old names)"
     }
   ],
   "never_checked": [
