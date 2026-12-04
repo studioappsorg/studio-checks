@@ -28,8 +28,8 @@ jobs:
           - { repo: studio-edge, key: edge }
     name: ${{ matrix.repo }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           repository: studioappsorg/${{ matrix.repo }}
           path: target
@@ -39,7 +39,7 @@ jobs:
     name: what's published
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 check.py live
       - name: The website's redirects, for pasting into .htaccess
         if: always()
