@@ -23,6 +23,7 @@ jobs:
           - { repo: campaign, key: mail }
           - { repo: ledger, key: ledger }
           - { repo: astrology_studio, key: astro }
+          - { repo: pages, key: pages }
           - { repo: studio_hub, key: hub }
           - { repo: studio-edge, key: edge }
     name: ${{ matrix.repo }}
