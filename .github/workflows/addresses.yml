@@ -25,6 +25,7 @@ jobs:
           - { repo: astrology_studio, key: astro }
           - { repo: pages, key: pages }
           - { repo: timekeeper, key: timekeeper }
+          - { repo: forms, key: forms }
           - { repo: studio_hub, key: hub }
           - { repo: studio-edge, key: edge }
     name: ${{ matrix.repo }}
