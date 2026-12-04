@@ -40,6 +40,13 @@
       "install": "https://getstudioapps.com/timekeeper",
       "installer": "install/install.sh"
     },
+    "forms": {
+      "name": "Forms",
+      "repo": "forms",
+      "image": "forms",
+      "install": "https://getstudioapps.com/forms",
+      "installer": "install/install.sh"
+    },
     "hub": {
       "name": "StudioHub",
       "repo": "studio_hub",
@@ -117,6 +124,10 @@
     {
       "pattern": "booking\\.getstudioapps\\.com|getstudioapps\\.com/booking\\b|ghcr\\.io/studioappsorg/bookingstudio\\b|(github\\.com|githubusercontent\\.com)/studioappsorg/booking(_studio)?\\b",
       "use": "https://getstudioapps.com/timekeeper, ghcr.io/studioappsorg/timekeeper and github.com/studioappsorg/timekeeper (BookingStudio is now Timekeeper; never released under the old names)"
+    },
+    {
+      "pattern": "(github\\.com|githubusercontent\\.com)/(gmelh|studioappsorg)/(formstudio|form_studio|FormStudio)\\b|ghcr\\.io/(gmelh|studioappsorg)/formstudio\\b|getstudioapps\\.com/install/formstudio\\b",
+      "use": "https://getstudioapps.com/forms, ghcr.io/studioappsorg/forms and github.com/studioappsorg/forms (FormStudio is now Forms; never released under the old names)"
     }
   ],
   "never_checked": [
