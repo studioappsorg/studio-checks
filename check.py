@@ -328,8 +328,9 @@ def check_live() -> list[str]:
 def htaccess() -> str:
     site = A["site"]
     lines = [
-        "# Studio Apps: written by studio-checks (check.py htaccess) from addresses.json.",
-        "# Goes at the very top of getstudioapps.com's .htaccess, above # BEGIN LSCACHE and # BEGIN WordPress.",
+        "# BEGIN StudioApps",
+        "# Written by studio-checks (check.py htaccess) from addresses.json. Keep above # BEGIN WordPress.",
+        "<IfModule mod_rewrite.c>",
         "RewriteEngine On",
     ]
     for app in APPS.values():
@@ -343,6 +344,7 @@ def htaccess() -> str:
     lines.append(f"RewriteRule ^catalog\\.json$ {raw_url('studio_hub', 'main', 'catalog/catalog.json')} [R=302,L]")
     edge = TOOLS["edge"]["repo"]
     lines.append(f"RewriteRule ^edge/edge-([0-9.]+)\\.sh$ https://github.com/{ORG}/{edge}/releases/download/v$1/edge-$1.sh [R=302,L]")
+    lines += ["</IfModule>", "# END StudioApps"]
     for app in APPS.values():
         for alias in app.get("aliases", []):
             host = alias.removeprefix("https://")

@@ -13,7 +13,8 @@ The one list of Studio Apps addresses, and the checks that keep everything else 
 2. Push. The **Addresses** workflow then fails, listing every file and published address that
    still has the old value. Fix those, in each repository and on the website, until it's green.
 3. For the website, `python3 check.py htaccess` prints the redirects to paste at the top of
-   getstudioapps.com's `.htaccess` (above `# BEGIN LSCACHE` and `# BEGIN WordPress`). Each run of
+   getstudioapps.com's `.htaccess`, replacing everything from `# BEGIN StudioApps` to
+   `# END StudioApps` (it goes above `# BEGIN WordPress`). On OpenLiteSpeed, restart it afterwards. Each run of
    the workflow also shows them in its summary.
 
 StudioHub's install address serves `install/bootstrap.sh` straight from its repository, at the
