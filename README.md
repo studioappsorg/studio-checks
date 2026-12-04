@@ -42,7 +42,8 @@ morning:
   and gives its own install address;
 - the images the installers use, and every image in the catalog, can be pulled by anyone;
 - the catalog only lists our apps, each pinned to `ghcr.io/studioappsorg/<image>@sha256:…`;
-- StudioHub's `bootstrap.sh` pins a released image (not the placeholder of zeros);
+- StudioHub's `bootstrap.sh` pins a released image that anyone can pull, and the newest release's
+  (the one tagged `latest`), so a release whose digest was never pinned fails the check;
 - every installer's shared Caddy script downloads and matches the SHA-256 it pins.
 
 ## Running it yourself

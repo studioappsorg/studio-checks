@@ -200,8 +200,8 @@ def fetch(url: str) -> bytes:
         return body
 
 
-def image_is_public(image: str, reference: str) -> str | None:
-    """None when anyone can pull it, else why not."""
+def image_digest(image: str, reference: str) -> tuple[str | None, str | None]:
+    """(digest, None) when anyone can pull image:reference (a tag or sha256:…), else (None, why not)."""
     name = image.removeprefix("ghcr.io/")
     try:
         token = json.loads(fetch(f"https://ghcr.io/token?scope=repository:{name}:pull"))["token"]
@@ -214,12 +214,17 @@ def image_is_public(image: str, reference: str) -> str | None:
                 " application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json",
             },
         )
-        with urllib.request.urlopen(request, timeout=30):
-            return None
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.headers.get("Docker-Content-Digest", ""), None
     except urllib.error.HTTPError as error:
-        return f"GHCR answered {error.code} (private, or no such version)"
+        return None, f"GHCR answered {error.code} (private, or no such version)"
     except Exception as error:  # noqa: BLE001 - reported, not raised
-        return f"couldn't ask GHCR: {error}"
+        return None, f"couldn't ask GHCR: {error}"
+
+
+def image_is_public(image: str, reference: str) -> str | None:
+    """None when anyone can pull it, else why not."""
+    return image_digest(image, reference)[1]
 
 
 def check_edge(problems: list[str], label: str, text: str) -> None:
@@ -240,6 +245,27 @@ def check_edge(problems: list[str], label: str, text: str) -> None:
         return
     if hashlib.sha256(body).hexdigest() != digest.group(1):
         problems.append(f"{label}: {address} doesn't match the SHA-256 it pins (uploaded with changed line endings?)")
+
+
+def check_pin(app: dict[str, Any], script: str) -> list[str]:
+    """An installer served from its repository (StudioHub's bootstrap.sh) pins its image by digest:
+    it must be a released image anyone can pull, and the newest release's, i.e. :latest."""
+    name, image = app["name"], f"ghcr.io/{ORG}/{app['image']}"
+    pinned = re.search(re.escape(app["image"]) + r"@(sha256:[0-9a-f]{64})", script)
+    if not pinned or pinned.group(1) == f"sha256:{ZERO_DIGEST}":
+        return [f"{name}: {app['installer']} doesn't pin a released image yet (digest is zeros)"]
+    why = image_is_public(image, pinned.group(1))
+    if why:
+        return [f"{name}: {app['installer']} pins {image}@{pinned.group(1)}, which can't be pulled by everyone: {why}"]
+    latest, why = image_digest(image, "latest")
+    if why:
+        return [f"{name}: can't find {image}:latest to compare {app['installer']}'s pin with: {why}"]
+    if latest != pinned.group(1):
+        return [
+            f"{name}: {app['installer']} pins an older image than the newest release; new installs get the old one."
+            f" Pin {image}@{latest} (it's in the latest release's notes)"
+        ]
+    return []
 
 
 def check_live() -> list[str]:
@@ -286,9 +312,7 @@ def check_live() -> list[str]:
             if app["install"] not in script:
                 problems.append(f"{name}: the released installer still tells people another install address")
         else:
-            pinned = re.search(r"studiohub@sha256:([0-9a-f]{64})", script)
-            if not pinned or pinned.group(1) == ZERO_DIGEST:
-                problems.append(f"{name}: {app['installer']} doesn't pin a released image yet (digest is zeros)")
+            problems += check_pin(app, script)
         check_edge(problems, f"{name}'s installer", script)
 
     try:
