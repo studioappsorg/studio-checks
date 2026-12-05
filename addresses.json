@@ -66,6 +66,10 @@
     "checks": {
       "name": "studio-checks",
       "repo": "studio-checks"
+    },
+    "common": {
+      "name": "studioapps-common",
+      "repo": "studioapps-common"
     }
   },
   "retired": [
