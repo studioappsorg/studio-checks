@@ -326,7 +326,8 @@ def check_live() -> list[str]:
     by_slug = {key: app for key, app in APPS.items()}
     for entry in catalog:
         slug = entry.get("slug", "?")
-        app = by_slug.get(slug)
+        # StudioHub's own entry (its updates) is "_hub", of kind "hub".
+        app = APPS["hub"] if slug == "_hub" and entry.get("kind") == "hub" else by_slug.get(slug)
         if app is None:
             problems.append(f"Catalog: {slug!r} isn't one of our apps")
             continue
