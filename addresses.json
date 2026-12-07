@@ -47,6 +47,13 @@
       "install": "https://getstudioapps.com/forms",
       "installer": "install/install.sh"
     },
+    "contact": {
+      "name": "Contact",
+      "repo": "contact",
+      "image": "contact",
+      "install": "https://getstudioapps.com/contact",
+      "installer": "install/install.sh"
+    },
     "hub": {
       "name": "StudioHub",
       "repo": "studio_hub",
@@ -132,6 +139,10 @@
     {
       "pattern": "(github\\.com|githubusercontent\\.com)/(gmelh|studioappsorg)/(formstudio|form_studio|FormStudio)\\b|ghcr\\.io/(gmelh|studioappsorg)/formstudio\\b|getstudioapps\\.com/install/formstudio\\b",
       "use": "https://getstudioapps.com/forms, ghcr.io/studioappsorg/forms and github.com/studioappsorg/forms (FormStudio is now Forms; never released under the old names)"
+    },
+    {
+      "pattern": "(github\\.com|githubusercontent\\.com)/(gmelh|studioappsorg)/(clientstudio|client_studio|ClientStudio)\\b|ghcr\\.io/(gmelh|studioappsorg)/clientstudio\\b|getstudioapps\\.com/(clients|clientstudio)\\b",
+      "use": "https://getstudioapps.com/contact, ghcr.io/studioappsorg/contact and github.com/studioappsorg/contact (ClientStudio is now Contact; never released under the old names)"
     }
   ],
   "never_checked": [
