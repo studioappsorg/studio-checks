@@ -54,6 +54,13 @@
       "install": "https://getstudioapps.com/contact",
       "installer": "install/install.sh"
     },
+    "members": {
+      "name": "Members",
+      "repo": "members",
+      "image": "members",
+      "install": "https://getstudioapps.com/members",
+      "installer": "install/install.sh"
+    },
     "hub": {
       "name": "StudioHub",
       "repo": "studio_hub",
