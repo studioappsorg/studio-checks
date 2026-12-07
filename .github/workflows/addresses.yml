@@ -27,6 +27,7 @@ jobs:
           - { repo: timekeeper, key: timekeeper }
           - { repo: forms, key: forms }
           - { repo: contact, key: contact }
+          - { repo: members, key: members }
           - { repo: studio_hub, key: hub }
           - { repo: studio-edge, key: edge }
     name: ${{ matrix.repo }}
