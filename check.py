@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keeps every Studio Apps address in step with addresses.json, the one list of them.
 
-    check.py repo PATH KEY   check a repository's files (KEY: mail, ledger, astro, pages, timekeeper, forms, contact, members, hub, edge)
+    check.py repo PATH KEY   check a repository's files (KEY: mail, ledger, astro, pages, bookings, forms, contact, members, hub, edge)
     check.py live            check what's published: install addresses, releases, catalog, images
     check.py htaccess        print the redirects for getstudioapps.com's .htaccess
 

@@ -24,7 +24,7 @@ jobs:
           - { repo: ledger, key: ledger }
           - { repo: astrology_studio, key: astro }
           - { repo: pages, key: pages }
-          - { repo: timekeeper, key: timekeeper }
+          - { repo: bookings, key: bookings }
           - { repo: forms, key: forms }
           - { repo: contact, key: contact }
           - { repo: members, key: members }
