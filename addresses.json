@@ -33,11 +33,12 @@
       "install": "https://getstudioapps.com/pages",
       "installer": "install/install.sh"
     },
-    "timekeeper": {
-      "name": "Timekeeper",
-      "repo": "timekeeper",
-      "image": "timekeeper",
-      "install": "https://getstudioapps.com/timekeeper",
+    "bookings": {
+      "name": "Bookings",
+      "repo": "bookings",
+      "image": "bookings",
+      "old_images": ["timekeeper"],
+      "install": "https://getstudioapps.com/bookings",
       "installer": "install/install.sh"
     },
     "forms": {
@@ -116,6 +117,17 @@
     {
       "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/ledger_studio\\b",
       "use": "github.com/studioappsorg/ledger (renamed from ledger_studio, Dec 2026)"
+    },
+    {
+      "pattern": "(github\\.com|githubusercontent\\.com)/studioappsorg/timekeeper\\b",
+      "use": "github.com/studioappsorg/bookings (Timekeeper was renamed Bookings, Dec 2026)"
+    },
+    {
+      "pattern": "getstudioapps\\.com/timekeeper\\b",
+      "use": "https://getstudioapps.com/bookings (Timekeeper was renamed Bookings, Dec 2026)",
+      "allow": [
+        "bookings:docs/design/"
+      ]
     },
     {
       "pattern": "get\\.getstudioapps\\.com",
