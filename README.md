@@ -4,6 +4,8 @@ The one list of Studio Apps addresses, and the checks that keep everything else 
 
 - **`addresses.json`**: every app's repository, image and install address, the catalog and the
   shared Caddy script's address, and the addresses that are retired.
+  An app with no `install` address (Demo) is installed only from StudioHub's catalog, so only its
+  repository, image and catalog entry are checked.
 - **`check.py`**: checks a repository's files, or what's published, against that list.
   Standard-library Python, nothing to install.
 
