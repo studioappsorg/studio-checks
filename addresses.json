@@ -69,6 +69,11 @@
       "install": "https://getstudioapps.com/inbox",
       "installer": "install/install.sh"
     },
+    "demo": {
+      "name": "Demo",
+      "repo": "demo",
+      "image": "demo"
+    },
     "hub": {
       "name": "StudioHub",
       "repo": "studio_hub",

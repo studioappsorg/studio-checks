@@ -46,7 +46,8 @@ IMAGES = {a["image"] for a in APPS.values()}
 OLD_IMAGES = {i for a in APPS.values() for i in a.get("old_images", [])}
 """Images an app was published as before a rename: still pushed, so installs that pull them
 keep updating, and still named in its code for that reason."""
-INSTALLS = {a["install"] for a in APPS.values()}
+INSTALLS = {a["install"] for a in APPS.values() if "install" in a}
+"""Apps without an install address (Demo) are installed only from StudioHub's catalog."""
 
 
 def release_url(repo: str, name: str) -> str:
@@ -141,7 +142,7 @@ def check_repo(root: Path, key: str) -> list[str]:
                     continue  # not an install command for one of ours
                 if url not in INSTALLS:
                     problems.append(f"{where}: {url} isn't an install address; they are {', '.join(sorted(INSTALLS))}")
-                elif key in APPS and rel == me["installer"] and url != me["install"]:
+                elif key in APPS and rel == me.get("installer") and url != me["install"]:
                     problems.append(f"{where}: this app's installer should say {me['install']}, not {url}")
             for image in OUR_IMAGE.findall(line):
                 if image not in IMAGES | OLD_IMAGES and image != "OWNER":
@@ -149,7 +150,12 @@ def check_repo(root: Path, key: str) -> list[str]:
             for name in OUR_REPO.findall(line):
                 if name not in REPOS:
                     problems.append(f"{where}: {ORG}/{name} isn't one of our repositories ({', '.join(sorted(REPOS))})")
-    if key in APPS:
+    if key in APPS and "install" not in me:  # installed only from StudioHub's catalog
+        workflow = root / ".github/workflows/release.yml"
+        image = re.search(r"^\s*IMAGE:\s*(.+?)\s*$", workflow.read_text(encoding="utf-8"), re.M) if workflow.is_file() else None
+        if image and not image.group(1).endswith(f"/{me['image']}"):
+            problems.append(f".github/workflows/release.yml: IMAGE is {image.group(1)}; should end /{me['image']}")
+    elif key in APPS:
         installer = root / me["installer"]
         text = installer.read_text(encoding="utf-8") if installer.is_file() else ""
         if not text:
@@ -272,6 +278,8 @@ def check_live() -> list[str]:
     problems: list[str] = []
     notes: list[str] = []
     for key, app in APPS.items():
+        if "install" not in app:
+            continue  # installed only from StudioHub's catalog (checked with the catalog below)
         name = app["name"]
         expected = target(app)
         status, location = first_answer(app["install"])
@@ -359,6 +367,8 @@ def htaccess() -> str:
         "RewriteEngine On",
     ]
     for app in APPS.values():
+        if "install" not in app:
+            continue
         path = app["install"].removeprefix(site + "/")
         lines.append(f"RewriteRule ^{re.escape(path)}/?$ {target(app)} [R=302,L]")
         if app.get("served_from") != "raw":
