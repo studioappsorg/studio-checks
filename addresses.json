@@ -62,6 +62,13 @@
       "install": "https://getstudioapps.com/members",
       "installer": "install/install.sh"
     },
+    "groups": {
+      "name": "Groups",
+      "repo": "groups",
+      "image": "groups",
+      "install": "https://getstudioapps.com/groups",
+      "installer": "install/install.sh"
+    },
     "inbox": {
       "name": "Inbox",
       "repo": "inbox",
