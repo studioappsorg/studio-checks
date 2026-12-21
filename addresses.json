@@ -76,11 +76,6 @@
       "install": "https://getstudioapps.com/inbox",
       "installer": "install/install.sh"
     },
-    "passwords": {
-      "name": "Passwords",
-      "repo": "passwords",
-      "image": "passwords"
-    },
     "demo": {
       "name": "Demo",
       "repo": "demo",
