@@ -51,7 +51,7 @@ morning:
 ## Running it yourself
 
 ```sh
-python3 check.py repo ../ledger ledger   # mail, ledger, astro, pages, bookings, forms, contact, members, groups, hub, edge
+python3 check.py repo ../ledger ledger   # mail, ledger, astro, pages, bookings, forms, contact, members, groups, shop, hub, edge
 python3 check.py live
 python3 check.py htaccess
 ```
