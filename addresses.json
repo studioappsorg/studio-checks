@@ -76,6 +76,13 @@
       "install": "https://getstudioapps.com/inbox",
       "installer": "install/install.sh"
     },
+    "shop": {
+      "name": "Shop",
+      "repo": "shop",
+      "image": "shop",
+      "install": "https://getstudioapps.com/shop",
+      "installer": "install/install.sh"
+    },
     "demo": {
       "name": "Demo",
       "repo": "demo",
